@@ -1,0 +1,56 @@
+name: "GitHub Action - NEAR update readme"
+description: "Build a GitHub Action for update readme.  **Deliverables:** 1. GitHub Action 2. Template options 3. Example workflows 4."
+
+inputs:
+  readme_path:
+    description: "Path to the README file to update"
+    required: false
+    default: 'README.md'
+  content_section:
+    description: "Section name or marker to identify where to insert/update content"
+    required: true
+    default: ''
+  content:
+    description: "Content to insert or update in the README"
+    required: true
+    default: ''
+  commit_message:
+    description: "Git commit message for the README update"
+    required: false
+    default: 'docs: update README'
+  github_token:
+    description: "GitHub token for authentication and committing changes"
+    required: true
+    default: ''
+  auto_commit:
+    description: "Automatically commit and push changes to the repository"
+    required: false
+    default: 'true'
+
+outputs:
+  result:
+    description: "Action execution result"
+  status:
+    description: "Pass or fail status"
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - name: Install dependencies
+      shell: bash
+      run: cd ${{ github.action_path }} && npm install --production
+    - name: Run action
+      shell: bash
+      id: run
+      run: cd ${{ github.action_path }} && node src/index.js
+      env:
+        INPUT_README_PATH: ${{ inputs.readme_path }}
+        INPUT_CONTENT_SECTION: ${{ inputs.content_section }}
+        INPUT_CONTENT: ${{ inputs.content }}
+        INPUT_COMMIT_MESSAGE: ${{ inputs.commit_message }}
+        INPUT_GITHUB_TOKEN: ${{ inputs.github_token }}
+        INPUT_AUTO_COMMIT: ${{ inputs.auto_commit }}
