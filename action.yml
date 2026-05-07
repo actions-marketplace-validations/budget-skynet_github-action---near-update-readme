@@ -54,3 +54,7 @@ runs:
         INPUT_COMMIT_MESSAGE: ${{ inputs.commit_message }}
         INPUT_GITHUB_TOKEN: ${{ inputs.github_token }}
         INPUT_AUTO_COMMIT: ${{ inputs.auto_commit }}
+
+branding:
+  icon: 'refresh-cw'
+  color: 'blue'
